@@ -1,0 +1,155 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #8bc7ff;
+  touch-action: none;
+}
+
+#game {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+#crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 30px;
+  text-shadow: 0 0 4px black;
+  opacity: 0.8;
+}
+
+#stats,
+#tips,
+#message {
+  position: absolute;
+  left: 14px;
+  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.8);
+  user-select: none;
+}
+
+#stats {
+  top: 10px;
+  font-size: 15px;
+}
+
+#tips {
+  bottom: 74px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+#message {
+  top: 50px;
+  color: #ffe47b;
+  font-size: 15px;
+}
+
+#hotbar {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.slot {
+  width: 56px;
+  height: 56px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  background: rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  text-align: center;
+  white-space: pre-line;
+}
+
+.slot.active {
+  border-color: #ffea8d;
+  box-shadow: 0 0 12px rgba(255, 238, 140, 0.8);
+}
+
+#mobile-controls {
+  display: none;
+}
+
+#joystick-base {
+  position: absolute;
+  left: 20px;
+  bottom: calc(env(safe-area-inset-bottom) + 20px);
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.28);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  pointer-events: auto;
+}
+
+#joystick-knob {
+  position: absolute;
+  left: 35px;
+  top: 35px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.38);
+}
+
+#action-buttons {
+  position: absolute;
+  right: 20px;
+  bottom: calc(env(safe-area-inset-bottom) + 20px);
+  display: grid;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.touch-btn {
+  width: 96px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: white;
+  font-weight: 700;
+  background: rgba(10, 10, 10, 0.4);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  #mobile-controls {
+    display: block;
+  }
+
+  #crosshair {
+    opacity: 0.65;
+  }
+
+  #tips {
+    bottom: calc(env(safe-area-inset-bottom) + 152px);
+    max-width: 85vw;
+  }
+
+  .slot {
+    width: 48px;
+    height: 48px;
+    font-size: 10px;
+  }
+}
